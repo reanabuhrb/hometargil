@@ -6,3 +6,10 @@ exports.requireLogin = (req, res, next) => {
   }
   next();
 };
+
+exports.requireRole = role => (req, res, next) => {
+  if (req.session.user.role !== role) {
+    return sendError(res, 403, `This action is allowed for ${role} users only`);
+  }
+  next();
+};

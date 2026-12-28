@@ -119,3 +119,20 @@ exports.getTotal = async (req, res, next) => {
     next(err);
   }
 };
+
+const VIP_DISCOUNT_PERCENT = 10;
+
+exports.getDiscount = async (req, res, next) => {
+  try {
+    const total = await getCartTotal(req.session.cart);
+    const discount = toMoney((total * VIP_DISCOUNT_PERCENT) / 100);
+    sendSuccess(res, 200, 'Cart total after VIP discount', {
+      total,
+      discountPercent: VIP_DISCOUNT_PERCENT,
+      discount,
+      totalAfterDiscount: toMoney(total - discount),
+    });
+  } catch (err) {
+    next(err);
+  }
+};
