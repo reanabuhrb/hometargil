@@ -1,5 +1,6 @@
 const bcrypt = require('bcrypt');
 const userModel = require('../models/userModel');
+const { COOKIE_NAME } = require('../config/session');
 const { sendSuccess, sendError } = require('../views/responseView');
 
 // New session id on login, so an old session is never reused
@@ -42,4 +43,12 @@ exports.login = async (req, res, next) => {
   } catch (err) {
     next(err);
   }
+};
+
+exports.logout = (req, res, next) => {
+  req.session.destroy(err => {
+    if (err) return next(err);
+    res.clearCookie(COOKIE_NAME);
+    sendSuccess(res, 200, 'Logged out successfully');
+  });
 };
