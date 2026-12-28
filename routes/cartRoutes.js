@@ -7,5 +7,6 @@ router.use(requireLogin);
 
 router.get('/', cartViewModel.getCart);
 router.post('/items', cartViewModel.addItem);
+router.put('/items/:productId', cartViewModel.updateItem);
 
 module.exports = router;

@@ -64,3 +64,31 @@ exports.addItem = async (req, res, next) => {
     next(err);
   }
 };
+
+exports.updateItem = async (req, res, next) => {
+  try {
+    const productId = Number(req.params.productId);
+    const { quantity } = req.body || {};
+    if (!isPositiveInt(productId) || !isPositiveInt(quantity)) {
+      return sendError(res, 400, 'productId and quantity must be positive integers');
+    }
+
+    const item = req.session.cart.find(i => i.productId === productId);
+    if (!item) return sendError(res, 404, 'Product is not in the cart');
+
+    const product = await productModel.findById(productId);
+    if (!product) return sendError(res, 404, 'Product not found');
+
+    if (quantity > product.stock) {
+      return sendError(res, 409, 'Not enough items in stock', {
+        stock: product.stock,
+        inCart: item.quantity,
+      });
+    }
+
+    item.quantity = quantity;
+    sendSuccess(res, 200, 'Quantity updated', { productId, quantity });
+  } catch (err) {
+    next(err);
+  }
+};
