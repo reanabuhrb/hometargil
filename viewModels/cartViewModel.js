@@ -105,3 +105,17 @@ exports.removeItem = (req, res) => {
   req.session.cart.splice(index, 1);
   sendSuccess(res, 200, 'Product removed from cart', { productId });
 };
+
+const getCartTotal = async cart => {
+  const items = await getCartItems(cart);
+  return toMoney(items.reduce((sum, item) => sum + item.totalPrice, 0));
+};
+
+exports.getTotal = async (req, res, next) => {
+  try {
+    const total = await getCartTotal(req.session.cart);
+    sendSuccess(res, 200, 'Cart total', { total });
+  } catch (err) {
+    next(err);
+  }
+};
