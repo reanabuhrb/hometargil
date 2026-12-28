@@ -3,6 +3,7 @@ const cartViewModel = require('../viewModels/cartViewModel');
 const { requireLogin, requireRole } = require('../middleware/authMiddleware');
 
 const router = express.Router();
+
 router.use(requireLogin);
 
 router.get('/', cartViewModel.getCart);
