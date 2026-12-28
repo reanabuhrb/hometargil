@@ -136,3 +136,8 @@ exports.getDiscount = async (req, res, next) => {
     next(err);
   }
 };
+
+exports.clearCart = (req, res) => {
+  req.session.cart = [];
+  sendSuccess(res, 200, 'Cart is now empty', []);
+};

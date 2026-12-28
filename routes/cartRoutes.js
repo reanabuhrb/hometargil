@@ -11,5 +11,6 @@ router.put('/items/:productId', cartViewModel.updateItem);
 router.delete('/items/:productId', cartViewModel.removeItem);
 router.get('/total', cartViewModel.getTotal);
 router.get('/discount', requireRole('vip'), cartViewModel.getDiscount);
+router.delete('/', cartViewModel.clearCart);
 
 module.exports = router;
