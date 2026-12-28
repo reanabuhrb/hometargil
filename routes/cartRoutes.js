@@ -8,5 +8,6 @@ router.use(requireLogin);
 router.get('/', cartViewModel.getCart);
 router.post('/items', cartViewModel.addItem);
 router.put('/items/:productId', cartViewModel.updateItem);
+router.delete('/items/:productId', cartViewModel.removeItem);
 
 module.exports = router;

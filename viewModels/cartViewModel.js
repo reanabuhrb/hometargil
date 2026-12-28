@@ -92,3 +92,16 @@ exports.updateItem = async (req, res, next) => {
     next(err);
   }
 };
+
+exports.removeItem = (req, res) => {
+  const productId = Number(req.params.productId);
+  if (!isPositiveInt(productId)) {
+    return sendError(res, 400, 'productId must be a positive integer');
+  }
+
+  const index = req.session.cart.findIndex(i => i.productId === productId);
+  if (index === -1) return sendError(res, 404, 'Product is not in the cart');
+
+  req.session.cart.splice(index, 1);
+  sendSuccess(res, 200, 'Product removed from cart', { productId });
+};
